@@ -7,7 +7,7 @@ to an external disk (optionally Google Drive), keeps an hourly/daily/weekly hist
 restore the system 1:1 onto the same disk or a brand-new one by booting a Recovery system
 that lives on the backup disk itself.
 
-> Current version: **0.7.9** — see the [Changelog](#changelog) below.
+> Current version: **0.7.10** — see the [Changelog](#changelog) below.
 > Polish documentation: [README.pl.md](README.pl.md).
 > The user interface is available in **English and Polish** (follows the system language).
 
@@ -237,6 +237,11 @@ backups created by older versions keep working.
 ## Changelog
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+### [0.7.10] — 2026-11-28
+
+#### Fixed
+- The tray icon no longer sends D-Bus updates every 5 seconds: the icon, tooltip and menu text are pushed only when they really change (less load on gnome-shell).
 
 ### [0.7.9] — 2026-11-14
 
