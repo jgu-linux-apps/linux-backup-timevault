@@ -96,13 +96,17 @@ def sync_launcher_icon():
         pass
 
 
-def tray_icon(state: str) -> QIcon:
+def tray_icon_name(state: str) -> str:
     # Panel GNOME jest ciemny w obu motywach -> jasna ikona; w innych środowiskach wg motywu.
     gnome = "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "")
     variant = "light" if (is_dark() or gnome) else "dark"
     st = {"running": "running", "checking": "running", "error": "error",
           "disk-absent": "absent", "not-configured": "absent"}.get(state, "idle")
-    return icon(f"tray-{st}-{variant}.svg")
+    return f"tray-{st}-{variant}.svg"
+
+
+def tray_icon(state: str) -> QIcon:
+    return icon(tray_icon_name(state))
 
 
 def read_json(path: str) -> dict:
@@ -1010,6 +1014,10 @@ class TimeVaultApp:
         self.window = MainWindow(self)
         self.tray = QSystemTrayIcon(tray_icon("idle"))
         self.tray.setToolTip(APP_NAME)
+        # Last values pushed to the tray: every setIcon/setToolTip emits a D-Bus
+        # StatusNotifierItem signal, so only push real changes (refresh runs every 5 s).
+        self._tray_icon_name = tray_icon_name("idle")
+        self._tray_tip = APP_NAME
         menu = QMenu()
         self.status_action = QAction(APP_NAME)
         self.status_action.setEnabled(False)
@@ -1055,11 +1063,19 @@ class TimeVaultApp:
         state = st.get("state", "not-configured")
         if state in ("idle", "disk-absent") and st:
             state = "idle" if connected else "disk-absent"
-        self.tray.setIcon(tray_icon(state))
+        name = tray_icon_name(state)
+        if name != self._tray_icon_name:
+            self.tray.setIcon(icon(name))
+            self._tray_icon_name = name
         last = ago(parse_time(st.get("last_success")))
-        self.status_action.setText(L("Ostatnia kopia: ", "Last backup: ") + last if st
-                                   else APP_NAME + ": " + L("nie skonfigurowano", "not set up"))
-        self.tray.setToolTip(f"{APP_NAME} {__version__} — " + L("ostatnia kopia: ", "last backup: ") + last)
+        text = (L("Ostatnia kopia: ", "Last backup: ") + last if st
+                else APP_NAME + ": " + L("nie skonfigurowano", "not set up"))
+        if text != self.status_action.text():
+            self.status_action.setText(text)
+        tip = f"{APP_NAME} {__version__} — " + L("ostatnia kopia: ", "last backup: ") + last
+        if tip != self._tray_tip:
+            self.tray.setToolTip(tip)
+            self._tray_tip = tip
         self.notify_transitions(st, connected)
         self.notify_compat(st)
         self.window.refresh(st, connected)
