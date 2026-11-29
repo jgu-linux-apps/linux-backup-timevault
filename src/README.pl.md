@@ -4,7 +4,7 @@ TimeVault — Time Machine dla Ubuntu (24.04 LTS i nowsze): pełny backup system
 (opcjonalnie Google Drive) i odtworzenie 1:1 — aplikacje, ustawienia, tapeta, użytkownik,
 snapy — na ten sam albo zupełnie nowy dysk.
 
-> **Status: 0.7.10 — aplikacja (tray) + automatyczne kopie + Recovery + paczka .deb.** (wcześniej: linux-backup-timemachine; dyski i backupy z 0.1.x działają bez zmian) Backup, retencja, weryfikacja i restore działają.
+> **Status: 1.0.0 (stabilna) — aplikacja (tray) + automatyczne kopie + Recovery + paczka .deb.** (wcześniej: linux-backup-timemachine; dyski i backupy z 0.1.x działają bez zmian) Backup, retencja, weryfikacja i restore działają.
 > Przetestowane end-to-end na wirtualnych dyskach oraz pełnym cyklem: minimalne Ubuntu 24.04
 > → backup → restore (z initramfs i update-grub w chroocie) → start w QEMU/UEFI do ekranu
 > logowania. Recovery przetestowane w QEMU: start z dysku backupu → restore na pusty dysk (z grub-install)
@@ -154,7 +154,7 @@ nigdy mniej niż 3 ostatnie.
 - dyski z fstab nieobecne na nowym sprzęcie dostają `nofail` — system nie utknie przy starcie,
 - za mały dysk docelowy wykrywany przed wymazaniem czegokolwiek.
 
-## Ograniczenia 0.1.0
+## Ograniczenia
 
 - root musi być na ext4 (bez osobnego `/boot`, bez LUKS/LVM) — tak jak domyślne Ubuntu,
 - na ext4 nie ma snapshotów: pliki zmieniane w trakcie backupu (np. otwarta przeglądarka)
@@ -178,28 +178,6 @@ sudo python3 -m pytest tests/      # tworzy dyski loop w /tmp/timevault-test
 
 | Wersja | Co nowego |
 |---|---|
-| **0.7.10** | Ikona w trayu nie wysyła już aktualizacji D-Bus co 5 sekund — ikona i podpowiedź zmieniają się tylko, gdy coś się naprawdę zmieni (mniejsze obciążenie gnome-shell). |
-| **0.7.9** | Ciemna ikona w stylu serii: znak aplikacji na granatowym kafelku, tak jak w pozostałych aplikacjach. |
-| **0.7.7** | W motywie **Aurora** belka okna też jest w kolorach motywu (była biała): własna belka z tytułem i okrągłymi przyciskami, przeciąganie przesuwa okno, dwuklik maksymalizuje, krawędzie zmieniają rozmiar. **Systemowy** zostawia zwykłą belkę. |
-| **0.7.6** | Motyw **Aurora** (Więcej → Motyw), wspólny wygląd serii JGu Linux Apps: lawenda / granat, gradient fiolet → cyjan; jasny i ciemny według systemu. **Systemowy** zostawia zwykły wygląd Qt. |
-| **0.7.5** | Licencja Freeware License (No Modifications), zob. `LICENSE`: darmowe użytkowanie, bez prawa do modyfikacji; poza tym bez zmian w aplikacji |
-| **0.7.4** | Bez zmian w aplikacji: kod w repozytorium w katalogu `src/`, paczka `.deb` na stronie GitHub Releases (budowana automatycznie dla każdego tagu wersji) |
-| **0.7.3** | **Powiadomienia:** bez dużego dzwonka w panelu, zwykłe powiadomienia GNOME z ikoną aplikacji; kliknięcie otwiera aplikację i usuwa powiadomienie |
-| **0.7.2** | W „O programie”: *Created by: JGu* / *Supported by Claude* |
-| **0.7.1** | **Poprawka:** kopia, w której kilku plików nie dało się w pełni odczytać (kod 3 resticu, np. plik Flatpaka aktualizowany w trakcie), była pokazywana jako nieudana — teraz to zapisana kopia z ostrzeżeniem i listą plików |
-| **0.7.0** | **Bezpieczeństwo:** hasło do kopii i token Google Drive zaszyfrowane w systemowym sejfie (TPM 2.0 + klucz systemu), automatyczna migracja jawnych plików ze starszych wersji, informacja o ochronie hasła w sprawdzaniu zgodności |
-| **0.6.3** | **Poprawka przeglądania kopii** (AppArmor w Ubuntu 25.04+ blokował montowanie poza /mnt); samo połączenie z Google Drive niczego nie wysyła (domyślnie „tylko ręcznie”); łączenie z Drive nie zawiesza się na liczeniu rozmiaru |
-| **0.6.2** | Kliknięcie kopii w historii otwiera ją w Plikach (katalog domowy z tamtej chwili, tylko odczyt); **poprawka logowania do Google Drive** (nowe rclone zwraca token w base64); komunikat błędu nie pokazuje fragmentów tokenu |
-| **0.6.1** | Nowa nazwa wyświetlana: **Linux Backup TimeVault**; okno zgodności w pełni po polsku; **poprawka logowania do Google Drive** (błąd „illegal base64 data”) |
-| **0.6.0** | **Google Drive** jako druga kopia poza domem (logowanie w przeglądarce, szyfrowanie przed wysłaniem, własny harmonogram, tylko przy ładowarce, szacunek miejsca i czasu); **odtwarzanie z Google Drive w Recovery**; okno **Ustawienia** (Kopie / Chmura / Język) |
-| **0.5.1** | Ikona aplikacji jasna/ciemna zgodna z motywem (okno, dock, menu aplikacji); ikona traya biała w GNOME (panel ciemny w obu motywach), w innych środowiskach wg motywu; wersja w oknie, w podpowiedzi traya i w **Więcej → O programie** |
-| **0.5.0** | Sprawdzanie zgodności z Ubuntu po każdej kopii (system plików, bootloader, pakiety systemu ratunkowego); wykrywanie aktualizacji Ubuntu z powiadomieniem „odśwież system ratunkowy”; twarda blokada wymazania dysku z kopiami; **poprawka krytyczna**: na Ubuntu 26.10 aplikacja nie rozpoznawała dysku TimeVault (płaska odpowiedź `lsblk`) i proponowała jego przygotowanie |
-| **0.4.0** | Język angielski (aplikacja, tray, powiadomienia, Recovery, komunikaty); częstotliwość kopii (1 h / 4 h / dziennie / tygodniowo / wyłączone); kopia zaraz po podłączeniu dysku; podpowiedzi przy wszystkich przyciskach; ustawienia bez pytania o hasło |
-| **0.3.1** | Ekran startowy rozpoznaje dysk i pokazuje jedną akcję („Użyj tego dysku” / „Przygotuj ten dysk”); kreator proponuje tylko dyski USB (poprawka: mógł pokazać wewnętrzny dysk danych) |
-| **0.3.0** | Aplikacja z ikoną w trayu, automatyczne kopie (timer + podłączenie dysku), powiadomienia, przeglądanie kopii w Plikach, „Sprawdź kopie”, konfiguracja „wszystko w jednym”, ukryte partycje, paczka `.deb`, README po angielsku |
-| **0.2.0** | System Recovery na dysku backupu (start z USB, Secure Boot), sloty A/B, menu odtwarzania; przetestowane w QEMU i na prawdziwym laptopie |
-| **0.1.2** | Zmiana nazwy na linux-backup-timevault; poprawka GRUB-a (konsola `grub>` na Ubuntu 26.10); test VM: dłuższy start GNOME, bez os-probera |
-| **0.1.1** | Test odtworzenia w maszynie wirtualnej (`vm-test`); poprawka `root=UUID` w GRUB; potwierdzenie `WYMAZ` bez polskich znaków |
-| **0.1.0** | Silnik: kopia całego systemu (restic), retencja jak w Time Machine, odtwarzanie na partycję (dual boot) lub cały dysk, zabezpieczenia i testy |
+| **1.0.0** | Pierwsza stabilna wersja: kopia całego Ubuntu (restic, retencja jak w Time Machine), automatyczne kopie i aplikacja w trayu, system Recovery na dysku kopii (odtwarzanie 1:1, dual boot bezpieczny, także na nowy dysk), opcjonalna kopia na Google Drive, hasła zaszyfrowane w systemowym sejfie (TPM 2.0), sprawdzanie zgodności, motyw Aurora, interfejs po polsku i angielsku. |
 
 Pełny opis zmian (EN): sekcja *Changelog* w [README.md](README.md#changelog).
