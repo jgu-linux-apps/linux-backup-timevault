@@ -4,7 +4,7 @@ TimeVault — Time Machine dla Ubuntu (24.04 LTS i nowsze): pełny backup system
 (opcjonalnie Google Drive) i odtworzenie 1:1 — aplikacje, ustawienia, tapeta, użytkownik,
 snapy — na ten sam albo zupełnie nowy dysk.
 
-> **Status: 1.0.0 (stabilna) — aplikacja (tray) + automatyczne kopie + Recovery + paczka .deb.** (wcześniej: linux-backup-timemachine; dyski i backupy z 0.1.x działają bez zmian) Backup, retencja, weryfikacja i restore działają.
+> **Status: 1.0.1 (stabilna) — aplikacja (tray) + automatyczne kopie + Recovery + paczka .deb.** (wcześniej: linux-backup-timemachine; dyski i backupy z 0.1.x działają bez zmian) Backup, retencja, weryfikacja i restore działają.
 > Przetestowane end-to-end na wirtualnych dyskach oraz pełnym cyklem: minimalne Ubuntu 24.04
 > → backup → restore (z initramfs i update-grub w chroocie) → start w QEMU/UEFI do ekranu
 > logowania. Recovery przetestowane w QEMU: start z dysku backupu → restore na pusty dysk (z grub-install)
@@ -178,6 +178,7 @@ sudo python3 -m pytest tests/      # tworzy dyski loop w /tmp/timevault-test
 
 | Wersja | Co nowego |
 |---|---|
+| **1.0.1** | Ikona w trayu czytelna na jasnym panelu: w GNOME ikony symboliczne, malowane kolorem tekstu panelu i menu (jasny i ciemny motyw). |
 | **1.0.0** | Pierwsza stabilna wersja: kopia całego Ubuntu (restic, retencja jak w Time Machine), automatyczne kopie i aplikacja w trayu, system Recovery na dysku kopii (odtwarzanie 1:1, dual boot bezpieczny, także na nowy dysk), opcjonalna kopia na Google Drive, hasła zaszyfrowane w systemowym sejfie (TPM 2.0), sprawdzanie zgodności, motyw Aurora, interfejs po polsku i angielsku. |
 
 Pełny opis zmian (EN): sekcja *Changelog* w [README.md](README.md#changelog).

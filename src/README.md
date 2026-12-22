@@ -7,7 +7,7 @@ to an external disk (optionally Google Drive), keeps an hourly/daily/weekly hist
 restore the system 1:1 onto the same disk or a brand-new one by booting a Recovery system
 that lives on the backup disk itself.
 
-> Current version: **1.0.0** (stable) — see the [Changelog](#changelog) below.
+> Current version: **1.0.1** (stable) — see the [Changelog](#changelog) below.
 > Polish documentation: [README.pl.md](README.pl.md).
 > The user interface is available in **English and Polish** (follows the system language).
 
@@ -237,6 +237,13 @@ by older versions keep working.
 ## Changelog
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+### [1.0.1] — 2026-12-22
+
+#### Fixed
+- Tray icon readable on a light top bar: on GNOME the tray now uses symbolic icons
+  (`timevault-tray-{idle,running,error,absent}-symbolic`), which GNOME Shell paints in the text colour
+  of the panel and of menus, in light and dark mode. The running and error dots keep their colours.
 
 ### [1.0.0] — 2026-11-29
 

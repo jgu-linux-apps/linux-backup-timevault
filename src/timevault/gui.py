@@ -96,17 +96,26 @@ def sync_launcher_icon():
         pass
 
 
+def _tray_state(state: str) -> str:
+    return {"running": "running", "checking": "running", "error": "error",
+            "disk-absent": "absent", "not-configured": "absent"}.get(state, "idle")
+
+
 def tray_icon_name(state: str) -> str:
-    # Panel GNOME jest ciemny w obu motywach -> jasna ikona; w innych środowiskach wg motywu.
-    gnome = "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "")
-    variant = "light" if (is_dark() or gnome) else "dark"
-    st = {"running": "running", "checking": "running", "error": "error",
-          "disk-absent": "absent", "not-configured": "absent"}.get(state, "idle")
-    return f"tray-{st}-{variant}.svg"
+    """Tray icon for a backup state. On GNOME a symbolic theme icon (sent to the panel by name),
+    which GNOME Shell paints in the text colour of the top bar and of menus, so it reads on a
+    light and a dark panel alike. Elsewhere, or when the icon is not installed (source tree),
+    a light or dark picture chosen from the app theme."""
+    st = _tray_state(state)
+    if "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "") and QIcon.hasThemeIcon(f"timevault-tray-{st}-symbolic"):
+        return f"timevault-tray-{st}-symbolic"
+    return f"tray-{st}-{'light' if is_dark() else 'dark'}.svg"
 
 
 def tray_icon(state: str) -> QIcon:
-    return icon(tray_icon_name(state))
+    name = tray_icon_name(state)
+    # QIcon.fromTheme keeps the name, so Qt passes IconName to the StatusNotifierItem host
+    return icon(name) if name.endswith(".svg") else QIcon.fromTheme(name)
 
 
 def read_json(path: str) -> dict:
@@ -1065,7 +1074,7 @@ class TimeVaultApp:
             state = "idle" if connected else "disk-absent"
         name = tray_icon_name(state)
         if name != self._tray_icon_name:
-            self.tray.setIcon(icon(name))
+            self.tray.setIcon(tray_icon(state))
             self._tray_icon_name = name
         last = ago(parse_time(st.get("last_success")))
         text = (L("Ostatnia kopia: ", "Last backup: ") + last if st

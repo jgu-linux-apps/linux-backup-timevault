@@ -6,7 +6,7 @@ VER=$(python3 -c "import timevault; print(timevault.__version__)")
 B=$(mktemp -d)/timevault_${VER}_all
 mkdir -p $B/DEBIAN $B/usr/bin $B/usr/share/timevault $B/usr/lib/systemd/system \
          $B/usr/lib/udev/rules.d $B/usr/share/polkit-1/rules.d $B/usr/share/applications \
-         $B/etc/xdg/autostart $B/usr/share/icons/hicolor/scalable/apps $B/usr/share/doc/timevault
+         $B/etc/xdg/autostart $B/usr/share/icons/hicolor/scalable/apps $B/usr/share/icons/hicolor/symbolic/apps $B/usr/share/doc/timevault
 cp -r timevault $B/usr/share/timevault/
 find $B -name __pycache__ -prune -exec rm -rf {} +
 printf '#!/bin/sh\nexport PYTHONPATH=/usr/share/timevault\nexec /usr/bin/python3 -m timevault "$@"\n' > $B/usr/bin/timevault
@@ -18,6 +18,7 @@ cp packaging/polkit/50-timevault.rules $B/usr/share/polkit-1/rules.d/
 cp packaging/desktop/timevault.desktop $B/usr/share/applications/
 cp packaging/desktop/timevault-autostart.desktop $B/etc/xdg/autostart/timevault.desktop
 cp timevault/icons/timevault.svg $B/usr/share/icons/hicolor/scalable/apps/timevault.svg
+cp timevault/icons/timevault-tray-*-symbolic.svg $B/usr/share/icons/hicolor/symbolic/apps/
 cp README.md README.pl.md $B/usr/share/doc/timevault/
 cp LICENSE $B/usr/share/doc/timevault/copyright
 SIZE=$(du -sk $B | cut -f1)
